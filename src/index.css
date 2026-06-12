@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif-royal: "Cinzel Decorative", "Cinzel", Georgia, serif;
+  --font-serif-elegant: "Libre Baskerville", "Cormorant Garamond", Georgia, serif;
+  --font-sans-luxury: "Raleway", "Lato", sans-serif;
+  --font-calligraphy: "Dancing Script", "Great Vibes", cursive;
+  --font-wedding-names: "Great Vibes", "Dancing Script", cursive;
+  --font-quote: "EB Garamond", "Cormorant Garamond", Georgia, serif;
+  --font-body: "Cormorant Garamond", Georgia, serif;
+}
+
+/* Custom bell sway animation */
+@keyframes bell-sway {
+  0%, 100% {
+    transform: rotate(-8deg);
+    transform-origin: top center;
+  }
+  50% {
+    transform: rotate(8deg);
+    transform-origin: top center;
+  }
+}
+
+.animate-bell-sway {
+  animation: bell-sway 4s ease-in-out infinite;
+}
+
+/* Ornate dividers pulsing */
+@keyframes gold-glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 2px rgba(223, 177, 91, 0.3));
+  }
+  50% {
+    filter: drop-shadow(0 0 10px rgba(223, 177, 91, 0.8));
+  }
+}
+
+.animate-gold-glow {
+  animation: gold-glow 3s ease-in-out infinite;
+}
+
+/* Shimmer animation for buttons */
+@keyframes shimmer {
+  0% {
+    left: -150px;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/* Custom scrollbar for the blessings wall */
+.overflow-y-auto::-webkit-scrollbar {
+  width: 4px;
+}
+
+.overflow-y-auto::-webkit-scrollbar-track {
+  background: rgba(223, 177, 91, 0.05);
+  border-radius: 4px;
+}
+
+.overflow-y-auto::-webkit-scrollbar-thumb {
+  background: rgba(223, 177, 91, 0.3);
+  border-radius: 4px;
+}
+
+.overflow-y-auto::-webkit-scrollbar-thumb:hover {
+  background: rgba(223, 177, 91, 0.5);
+}
+
+/* Ensure canvas is interactive and selectable options are clean */
+canvas {
+  image-rendering: pixelated;
+}
+
+select option {
+  background-color: #01140d;
+  color: white;
+}
