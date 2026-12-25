@@ -63,3 +63,21 @@ export function downloadWeddingIcs() {
   document.body.removeChild(link);
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
+
+export function shouldUseAppleCalendar() {
+  if (typeof navigator === 'undefined') return false;
+  const ua = navigator.userAgent || '';
+  const isIOS =
+    /iPad|iPhone|iPod/.test(ua) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isSafari = /Safari/.test(ua) && !/CriOS|FxiOS|OPiOS|EdgiOS/.test(ua);
+  const isInAppBrowser = /WhatsApp|FBAN|FBAV|Instagram|Line|MicroMessenger/i.test(ua);
+  return isIOS && isSafari && !isInAppBrowser;
+}
+
+export function handleAddToCalendar(event) {
+  if (shouldUseAppleCalendar()) {
+    event.preventDefault();
+    downloadWeddingIcs();
+  }
+}

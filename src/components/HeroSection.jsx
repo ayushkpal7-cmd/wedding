@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { playGongSound } from '../utils/audio';
-import { GOOGLE_CALENDAR_URL, downloadWeddingIcs } from '../utils/calendar';
+import { GOOGLE_CALENDAR_URL, handleAddToCalendar } from '../utils/calendar';
 
 // Ornate Divider Component
 export function OrnateDivider({ className = '' }) {
@@ -214,40 +214,24 @@ export default function HeroSection() {
               <div className="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-[#dfb15b]/70" />
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-3 mt-1">
-              <motion.a
-                href={GOOGLE_CALENDAR_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ scale: 1.03, boxShadow: '0 0 15px rgba(223, 177, 91, 0.3)' }}
-                whileTap={{ scale: 0.98 }}
-                className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full border border-[#dfb15b]/35 hover:border-[#dfb15b]/80 bg-gradient-to-r from-[#2c0407] to-[#120102] text-[#dfb15b] hover:text-[#fbf5df] font-sans-luxury text-[10px] sm:text-[11px] tracking-[0.15em] sm:tracking-[0.18em] uppercase transition-all duration-300 shadow-[0_5px_15px_rgba(0,0,0,0.4)] cursor-pointer"
-              >
-                <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-none stroke-current" strokeWidth="2">
-                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                  <line x1="16" y1="2" x2="16" y2="6" />
-                  <line x1="8" y1="2" x2="8" y2="6" />
-                  <line x1="3" y1="10" x2="21" y2="10" />
-                  <path d="M8 14h8v4H8z" fill="currentColor" fillOpacity="0.2" />
-                </svg>
-                <span>Google Calendar</span>
-              </motion.a>
-
-              <motion.button
-                type="button"
-                onClick={downloadWeddingIcs}
-                whileHover={{ scale: 1.03, boxShadow: '0 0 15px rgba(223, 177, 91, 0.3)' }}
-                whileTap={{ scale: 0.98 }}
-                className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full border border-[#dfb15b]/35 hover:border-[#dfb15b]/80 bg-gradient-to-r from-[#2c0407] to-[#120102] text-[#dfb15b] hover:text-[#fbf5df] font-sans-luxury text-[10px] sm:text-[11px] tracking-[0.15em] sm:tracking-[0.18em] uppercase transition-all duration-300 shadow-[0_5px_15px_rgba(0,0,0,0.4)] cursor-pointer"
-              >
-                <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-none stroke-current" strokeWidth="2">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                  <polyline points="7 10 12 15 17 10" />
-                  <line x1="12" y1="15" x2="12" y2="3" />
-                </svg>
-                <span>Apple / Outlook (.ics)</span>
-              </motion.button>
-            </div>
+            <motion.a
+              href={GOOGLE_CALENDAR_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={handleAddToCalendar}
+              whileHover={{ scale: 1.03, boxShadow: '0 0 15px rgba(223, 177, 91, 0.3)' }}
+              whileTap={{ scale: 0.98 }}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#dfb15b]/35 hover:border-[#dfb15b]/80 bg-gradient-to-r from-[#2c0407] to-[#120102] text-[#dfb15b] hover:text-[#fbf5df] font-sans-luxury text-[10px] sm:text-[11px] tracking-[0.15em] sm:tracking-[0.18em] uppercase transition-all duration-300 shadow-[0_5px_15px_rgba(0,0,0,0.4)] cursor-pointer mt-1"
+            >
+              <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-none stroke-current" strokeWidth="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+                <path d="M8 14h8v4H8z" fill="currentColor" fillOpacity="0.2" />
+              </svg>
+              <span>Add to Calendar</span>
+            </motion.a>
           </motion.div>
         </motion.div>
       </div>
