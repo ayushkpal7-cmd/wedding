@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { OrnateDivider } from './HeroSection';
+import { submitRSVPToSupabase } from '../lib/rsvpApi';
 
 const LOCAL_STORAGE_KEY = "wedding_rsvps_data";
 
@@ -10,9 +11,10 @@ const defaultBlessings = [
     guestName: "Sundaresan & Alamelu",
     guestCount: 2,
     isAttending: "yes",
-    side: "groom",
-    message: "Wishing the divine couple Albert and Swagatika a lifetime of abundance, sound health, and pure joy!",
-    createdAt: "2026-05-24T10:00:00Z"
+    side: "bride",
+    events: "both",
+    message: "Wishing the divine couple Swagatika and Albert a lifetime of abundance, sound health, and pure joy!",
+    createdAt: "2026-12-20T10:00:00Z"
   },
   {
     id: "blessing-2",
@@ -20,8 +22,9 @@ const defaultBlessings = [
     guestCount: 3,
     isAttending: "yes",
     side: "bride",
+    events: "both",
     message: "So incredibly happy to see Swagatika marrying her prince! Can't wait to witness the magnificent wedding in Bangalore!",
-    createdAt: "2026-05-24T12:30:00Z"
+    createdAt: "2026-12-21T12:30:00Z"
   },
   {
     id: "blessing-3",
@@ -29,8 +32,9 @@ const defaultBlessings = [
     guestCount: 2,
     isAttending: "yes",
     side: "general",
+    events: "both",
     message: "May Ganesha clear all obstacles from your path as you begin this beautiful new chapter of family life together.",
-    createdAt: "2026-05-24T14:15:00Z"
+    createdAt: "2026-12-22T14:15:00Z"
   }
 ];
 
@@ -69,44 +73,68 @@ function addRSVP(item) {
 
 export default function RSVPSection() {
   const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
   const [attendees, setAttendees] = useState(1);
   const [attending, setAttending] = useState("yes");
+  const [events, setEvents] = useState("both");
   const [side, setSide] = useState("general");
   const [wishes, setWishes] = useState("");
-  const [blessings, setBlessings] = useState([]);
+  const [blessings, setBlessings] = useState(getStoredRSVPs);
   
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [submitError, setSubmitError] = useState("");
+  const [submittedAttending, setSubmittedAttending] = useState("yes");
   const [focusedField, setFocusedField] = useState(null);
-
-  useEffect(() => {
-    setBlessings(getStoredRSVPs());
-  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!name.trim()) return;
 
     setIsSubmitting(true);
-    // Simulate loading/seeking blessings delay (1400ms)
-    await new Promise(resolve => setTimeout(resolve, 1400));
+    setSubmitError("");
+
+    const payload = {
+      guestName: name.trim(),
+      phone: phone.trim(),
+      guestCount: attending === "yes" ? attendees : 0,
+      isAttending: attending,
+      events: attending === "yes" ? events : "none",
+      side,
+      message: wishes.trim() || "Wishing you infinite love and blessings!"
+    };
+
+    try {
+      await submitRSVPToSupabase(payload);
+    } catch (err) {
+      console.error("RSVP submission error:", err);
+      setIsSubmitting(false);
+      setSubmitError("Couldn't save your response right now. Please check your connection and try again.");
+      return;
+    }
 
     const newRsvp = addRSVP({
-      guestName: name.trim(),
-      guestCount: attendees,
-      isAttending: attending,
-      side: side,
-      message: wishes.trim() || "Wishing you infinite love and blessings!"
+      guestName: payload.guestName,
+      guestCount: payload.guestCount,
+      isAttending: payload.isAttending,
+      events: payload.events,
+      side: payload.side,
+      message: payload.message
     });
 
-    // Update locally displayed blessings (show top 10)
-    setBlessings([newRsvp, ...blessings].slice(0, 10));
+    // Update locally displayed blessings
+    setSubmittedAttending(attending);
+    setBlessings((prev) => [newRsvp, ...prev]);
     setIsSubmitting(false);
     setIsSuccess(true);
     
     // Clear form
     setName("");
+    setPhone("");
     setAttendees(1);
+    setAttending("yes");
+    setEvents("both");
+    setSide("general");
     setWishes("");
 
     // Reset success banner after 5.5 seconds
@@ -188,18 +216,20 @@ export default function RSVPSection() {
                     Dhanyavadham!
                   </h3>
                   <p className="text-[#dfb15b] font-quote italic text-base md:text-xl mt-2">
-                    Response Received Joyfully
+                    {submittedAttending === "yes" ? "Response Received Joyfully" : "Warm Wishes Received"}
                   </p>
                   <div className="h-[1px] w-16 bg-[#dfb15b]/30 my-6" />
                   <p className="text-sm md:text-base text-[#faf6f0]/75 font-body italic max-w-sm leading-relaxed tracking-wide">
-                    Your presence and blessings are inscribed into the sacred scrolls of our celebrations. We look forward to welcoming you in Mylapore!
+                    {submittedAttending === "yes"
+                      ? "Your presence and blessings are inscribed into the sacred scrolls of our celebrations. We look forward to welcoming you!"
+                      : "We will miss your presence at the celebrations, and we deeply cherish your heartfelt wishes and blessings."}
                   </p>
                 </motion.div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6">
                   {/* Guest Full Name */}
                   <div className="space-y-1.5 relative text-left">
-                    <label className="text-[10px] md:text-xs font-sans-luxury uppercase tracking-[0.2em] text-[#dfb15b]/80 font-semibold block">
+                    <label htmlFor="rsvp-guest-name" className="text-[10px] md:text-xs font-sans-luxury uppercase tracking-[0.2em] text-[#dfb15b]/80 font-semibold block">
                       Guest Full Name
                     </label>
                     <div className="relative">
@@ -208,6 +238,7 @@ export default function RSVPSection() {
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-user"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                       </span>
                       <input
+                        id="rsvp-guest-name"
                         type="text"
                         required
                         placeholder="e.g. Anandha Krishnan"
@@ -221,11 +252,35 @@ export default function RSVPSection() {
                     </div>
                   </div>
 
+                  {/* Phone Number (Optional) */}
+                  <div className="space-y-1.5 relative text-left">
+                    <label htmlFor="rsvp-phone" className="text-[10px] md:text-xs font-sans-luxury uppercase tracking-[0.2em] text-[#dfb15b]/80 font-semibold block">
+                      Phone Number <span className="opacity-50 font-normal normal-case tracking-normal">(Optional)</span>
+                    </label>
+                    <div className="relative">
+                      <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[#dfb15b]/50">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                      </span>
+                      <input
+                        id="rsvp-phone"
+                        type="tel"
+                        placeholder="e.g. +91 98765 43210"
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        onFocus={() => setFocusedField("phone")}
+                        onBlur={() => setFocusedField(null)}
+                        maxLength={30}
+                        className={`w-full bg-white/5 border pl-11 pr-4 py-3 text-sm rounded-xl focus:outline-none placeholder-stone-500 text-white font-sans-luxury tracking-wide select-text transition-all duration-300
+                          ${focusedField === "phone" ? "border-[#dfb15b] ring-1 ring-[#dfb15b]/30 bg-white/10" : "border-white/10 hover:border-white/20"}`}
+                      />
+                    </div>
+                  </div>
+
                   {/* Attendees Grid */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-left">
                     {/* Number of Attendees */}
                     <div className="space-y-1.5">
-                      <label className="text-[10px] md:text-xs font-sans-luxury uppercase tracking-[0.2em] text-[#dfb15b]/80 font-semibold block">
+                      <label htmlFor="rsvp-attendees" className="text-[10px] md:text-xs font-sans-luxury uppercase tracking-[0.2em] text-[#dfb15b]/80 font-semibold block">
                         Number of Attendees
                       </label>
                       <div className="relative">
@@ -234,11 +289,14 @@ export default function RSVPSection() {
                           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-users"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                         </span>
                         <select
+                          id="rsvp-attendees"
                           value={attendees}
+                          disabled={attending === "no"}
                           onChange={(e) => setAttendees(Number(e.target.value))}
                           onFocus={() => setFocusedField("count")}
                           onBlur={() => setFocusedField(null)}
-                          className={`w-full bg-white/5 border pl-11 pr-4 py-3 text-sm rounded-xl focus:outline-none text-white font-sans-luxury cursor-pointer appearance-none transition-all duration-300
+                          className={`w-full bg-white/5 border pl-11 pr-4 py-3 text-sm rounded-xl focus:outline-none text-white font-sans-luxury appearance-none transition-all duration-300
+                            ${attending === "no" ? "opacity-40 cursor-not-allowed" : "cursor-pointer"}
                             ${focusedField === "count" ? "border-[#dfb15b] ring-1 ring-[#dfb15b]/30 bg-white/10" : "border-white/10 hover:border-white/20"}`}
                         >
                           {[1, 2, 3, 4, 5, 6].map((num) => (
@@ -276,13 +334,39 @@ export default function RSVPSection() {
                     </div>
                   </div>
 
+                  {/* Events Selection */}
+                  {attending === "yes" && (
+                    <div className="space-y-1.5 text-left">
+                      <label className="text-[10px] md:text-xs font-sans-luxury uppercase tracking-[0.2em] text-[#dfb15b]/80 font-semibold block">
+                        Which events will you join?
+                      </label>
+                      <div className="grid grid-cols-3 gap-2">
+                        {[
+                          { value: "muhurtham", label: "Muhurtham" },
+                          { value: "reception", label: "Reception" },
+                          { value: "both", label: "Both" }
+                        ].map((opt) => (
+                          <button
+                            key={opt.value}
+                            type="button"
+                            onClick={() => setEvents(opt.value)}
+                            className={`py-2 text-[10px] md:text-xs tracking-wider rounded-lg font-sans-luxury uppercase font-medium cursor-pointer border transition-all duration-300
+                              ${events === opt.value ? "bg-[#dfb15b]/15 border-[#dfb15b] text-[#dfb15b] shadow-[0_0_10px_rgba(223,177,91,0.1)]" : "bg-white/5 border-white/10 text-[#faf6f0]/50 hover:border-[#dfb15b]/30"}`}
+                          >
+                            {opt.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
                   {/* Side Selection */}
                   <div className="space-y-1.5 text-left">
                     <label className="text-[10px] md:text-xs font-sans-luxury uppercase tracking-[0.2em] text-[#dfb15b]/80 font-semibold block">
                       Whose side do you represent?
                     </label>
                     <div className="grid grid-cols-3 gap-2">
-                      {["groom", "bride", "general"].map((opt) => (
+                      {["bride", "groom", "general"].map((opt) => (
                         <button
                           key={opt}
                           type="button"
@@ -298,7 +382,7 @@ export default function RSVPSection() {
 
                   {/* Message of Blessing */}
                   <div className="space-y-1.5 relative text-left">
-                    <label className="text-[10px] md:text-xs font-sans-luxury uppercase tracking-[0.2em] text-[#dfb15b]/80 font-semibold block">
+                    <label htmlFor="rsvp-message" className="text-[10px] md:text-xs font-sans-luxury uppercase tracking-[0.2em] text-[#dfb15b]/80 font-semibold block">
                       Message of Blessing
                     </label>
                     <div className="relative">
@@ -307,8 +391,9 @@ export default function RSVPSection() {
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-message-square"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                       </span>
                       <textarea
+                        id="rsvp-message"
                         rows={3}
-                        placeholder="Write your loving blessings and wishes to Albert & Swagatika..."
+                        placeholder="Write your loving blessings and wishes to Swagatika & Albert..."
                         value={wishes}
                         onChange={(e) => setWishes(e.target.value)}
                         onFocus={() => setFocusedField("message")}
@@ -318,6 +403,12 @@ export default function RSVPSection() {
                       />
                     </div>
                   </div>
+
+                  {submitError && (
+                    <p role="alert" className="text-xs text-red-300 bg-red-950/40 border border-red-400/30 rounded-xl px-4 py-2.5 text-left font-sans-luxury">
+                      {submitError}
+                    </p>
+                  )}
 
                   {/* Submit Button */}
                   <motion.button
@@ -390,7 +481,9 @@ export default function RSVPSection() {
                     {b.guestName}
                   </h4>
                   <p className="text-[10px] text-[#faf6f0]/40 font-sans-luxury uppercase mt-0.5">
-                    {b.guestCount} {b.guestCount === 1 ? "Guest" : "Guests"} • {b.isAttending === "yes" ? "Attending" : "Not Attending"}
+                    {b.isAttending === "yes"
+                      ? `${b.guestCount} ${b.guestCount === 1 ? "Guest" : "Guests"} • Attending`
+                      : "Not Attending"}
                   </p>
                   <p className="text-sm text-[#faf6f0]/85 font-quote italic mt-3 leading-relaxed tracking-wide border-l-2 border-[#dfb15b]/30 pl-3">
                     “{b.message}”

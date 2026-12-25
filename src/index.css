@@ -69,11 +69,6 @@
   background: rgba(223, 177, 91, 0.5);
 }
 
-/* Ensure canvas is interactive and selectable options are clean */
-canvas {
-  image-rendering: pixelated;
-}
-
 select option {
   background-color: #01140d;
   color: white;

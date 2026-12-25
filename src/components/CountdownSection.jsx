@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { OrnateDivider } from './HeroSection';
 
@@ -6,18 +6,37 @@ const AKSHATHAI_COLORS = ["#ffbc00", "#ffa600", "#ffc700", "#ffd700", "#ff9d00",
 const GOLD_DUST_COLORS = ["#fbbf24", "#f59e0b", "#fef08a", "#fffbeb", "#fcd34d"];
 const JASMINE_COLORS = ["#fafaf9", "#f5f5f4", "#fffdf5", "#fafaf6"];
 
+function spawnTrailParticles(list, x, y) {
+  for (let i = 0; i < 3; i++) {
+    list.push({
+      x,
+      y,
+      vx: (Math.random() - 0.5) * 3,
+      vy: (Math.random() - 0.5) * 3 - 0.5,
+      size: Math.random() * 2 + 1,
+      color: GOLD_DUST_COLORS[Math.floor(Math.random() * GOLD_DUST_COLORS.length)],
+      alpha: 1,
+      decay: Math.random() * 0.04 + 0.02,
+    });
+  }
+}
+
 // Circular Scratch Card Child Component
-function ScratchCard({ label, value, isScratched, setIsScratched, forceTrigger }) {
-  const containerRef = useRef(null);
+function ScratchCard({ label, value, isScratched, onScratched }) {
   const canvasRef = useRef(null);
   const isDrawing = useRef(false);
+  const isScratchedRef = useRef(isScratched);
   const strokeCount = useRef(0);
 
   const trailCanvasRef = useRef(null);
   const trailParticles = useRef([]);
   const animFrame = useRef(null);
 
-  const startTrailLoop = () => {
+  useEffect(() => {
+    isScratchedRef.current = isScratched;
+  }, [isScratched]);
+
+  const startTrailLoop = useCallback(() => {
     if (animFrame.current) return;
     const update = () => {
       const canvas = trailCanvasRef.current;
@@ -74,7 +93,7 @@ function ScratchCard({ label, value, isScratched, setIsScratched, forceTrigger }
       }
     };
     animFrame.current = requestAnimationFrame(update);
-  };
+  }, []);
 
   // Set up canvas overlay
   useEffect(() => {
@@ -93,7 +112,7 @@ function ScratchCard({ label, value, isScratched, setIsScratched, forceTrigger }
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    if (isScratched || forceTrigger) {
+    if (isScratched) {
       ctx.clearRect(0, 0, size, size);
       return;
     }
@@ -160,9 +179,9 @@ function ScratchCard({ label, value, isScratched, setIsScratched, forceTrigger }
     }
 
     ctx.restore();
-  }, [isScratched, forceTrigger]);
+  }, [isScratched]);
 
-  const getCoordinates = (e) => {
+  const getCoordinates = useCallback((e) => {
     const canvas = canvasRef.current;
     if (!canvas) return { x: 0, y: 0 };
     const rect = canvas.getBoundingClientRect();
@@ -172,16 +191,38 @@ function ScratchCard({ label, value, isScratched, setIsScratched, forceTrigger }
       x: ((clientX - rect.left) / rect.width) * canvas.width,
       y: ((clientY - rect.top) / rect.height) * canvas.height,
     };
-  };
+  }, []);
 
-  const handleDrawStart = (e) => {
-    if (isScratched) return;
-    isDrawing.current = true;
-    handleDraw(e);
-  };
+  // Check if foil is sufficiently scratched off
+  const checkFoilRatio = useCallback(() => {
+    const canvas = canvasRef.current;
+    if (!canvas || isScratchedRef.current) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
 
-  const handleDraw = (e) => {
-    if (!isDrawing.current || isScratched) return;
+    try {
+      const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      let total = 0;
+      let transparent = 0;
+      // sample every 4th pixel's alpha channel to save processing
+      for (let i = 3; i < imgData.length; i += 16) {
+        total++;
+        if (imgData[i] === 0) {
+          transparent++;
+        }
+      }
+      // If > 30% is scratched, unlock completely
+      if (transparent / total > 0.3) {
+        isScratchedRef.current = true;
+        onScratched();
+      }
+    } catch (err) {
+      console.warn('Foil check error:', err);
+    }
+  }, [onScratched]);
+
+  const handleDraw = useCallback((e) => {
+    if (!isDrawing.current || isScratchedRef.current) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
@@ -197,18 +238,7 @@ function ScratchCard({ label, value, isScratched, setIsScratched, forceTrigger }
 
     // Spawn glitter particles
     if (trailCanvasRef.current) {
-      for (let i = 0; i < 3; i++) {
-        trailParticles.current.push({
-          x: pos.x,
-          y: pos.y,
-          vx: (Math.random() - 0.5) * 3,
-          vy: (Math.random() - 0.5) * 3 - 0.5,
-          size: Math.random() * 2 + 1,
-          color: GOLD_DUST_COLORS[Math.floor(Math.random() * GOLD_DUST_COLORS.length)],
-          alpha: 1,
-          decay: Math.random() * 0.04 + 0.02
-        });
-      }
+      spawnTrailParticles(trailParticles.current, pos.x, pos.y);
       startTrailLoop();
     }
 
@@ -216,41 +246,20 @@ function ScratchCard({ label, value, isScratched, setIsScratched, forceTrigger }
     if (strokeCount.current % 10 === 0) {
       checkFoilRatio();
     }
-  };
+  }, [getCoordinates, startTrailLoop, checkFoilRatio]);
 
-  const handleDrawEnd = () => {
+  const handleDrawStart = useCallback((e) => {
+    if (isScratchedRef.current) return;
+    isDrawing.current = true;
+    handleDraw(e);
+  }, [handleDraw]);
+
+  const handleDrawEnd = useCallback(() => {
     if (isDrawing.current) {
       isDrawing.current = false;
       checkFoilRatio();
     }
-  };
-
-  // Check if foil is sufficiently scratched off
-  const checkFoilRatio = () => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    try {
-      const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-      let total = 0;
-      let transparent = 0;
-      // sample every 16th pixel to save processing
-      for (let i = 3; i < imgData.length; i += 16) {
-        total++;
-        if (imgData[i] === 0) {
-          transparent++;
-        }
-      }
-      // If > 30% is scratched, unlock completely
-      if (transparent / total > 0.3) {
-        setIsScratched(true);
-      }
-    } catch (err) {
-      console.warn('Foil check error:', err);
-    }
-  };
+  }, [checkFoilRatio]);
 
   // Touch handlers
   useEffect(() => {
@@ -258,14 +267,14 @@ function ScratchCard({ label, value, isScratched, setIsScratched, forceTrigger }
     if (!canvas || isScratched) return;
 
     const onTouchStart = (e) => {
-      if (isScratched) return;
+      if (isScratchedRef.current) return;
       isDrawing.current = true;
       if (e.cancelable) e.preventDefault();
       handleDraw(e);
     };
 
     const onTouchMove = (e) => {
-      if (!isDrawing.current || isScratched) return;
+      if (!isDrawing.current || isScratchedRef.current) return;
       if (e.cancelable) e.preventDefault();
       handleDraw(e);
     };
@@ -286,7 +295,7 @@ function ScratchCard({ label, value, isScratched, setIsScratched, forceTrigger }
       canvas.removeEventListener('touchmove', onTouchMove);
       canvas.removeEventListener('touchend', onTouchEnd);
     };
-  }, [isScratched]);
+  }, [isScratched, handleDraw, checkFoilRatio]);
 
   return (
     <div className="flex flex-col items-center" id={`scratch-circle-parent-${label}`}>
@@ -333,11 +342,11 @@ function ScratchCard({ label, value, isScratched, setIsScratched, forceTrigger }
                 onMouseLeave={handleDrawEnd}
                 exit={{ opacity: 0, scale: 0.8, y: 15 }}
                 transition={{ duration: 0.45, ease: 'easeOut' }}
-                className="absolute inset-[3px] rounded-full z-10 cursor-crosshair touch-none select-none w-full h-full"
+                className="absolute inset-[3px] rounded-full z-10 cursor-crosshair touch-none select-none w-[calc(100%-6px)] h-[calc(100%-6px)]"
               />
               <canvas
                 ref={trailCanvasRef}
-                className="absolute inset-[3px] rounded-full z-20 pointer-events-none w-full h-full"
+                className="absolute inset-[3px] rounded-full z-20 pointer-events-none w-[calc(100%-6px)] h-[calc(100%-6px)]"
               />
             </>
           )}
@@ -350,12 +359,20 @@ function ScratchCard({ label, value, isScratched, setIsScratched, forceTrigger }
 // Main Countdown Component
 export default function CountdownSection() {
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
-  const [daysScratched, setDaysScratched] = useState(false);
-  const [hoursScratched, setHoursScratched] = useState(false);
-  const [minutesScratched, setMinutesScratched] = useState(false);
-  const [secondsScratched, setSecondsScratched] = useState(false);
-  const [hasCelebrated, setHasCelebrated] = useState(false);
-  const [forceTrigger, setForceTrigger] = useState(false);
+  const [isWeddingDay, setIsWeddingDay] = useState(false);
+  const [scratched, setScratched] = useState({
+    days: false,
+    hours: false,
+    minutes: false,
+    seconds: false,
+  });
+  const scratchedRef = useRef({
+    days: false,
+    hours: false,
+    minutes: false,
+    seconds: false,
+  });
+  const hasCelebratedRef = useRef(false);
 
   const canvasRef = useRef(null);
   const particlesRef = useRef([]);
@@ -363,7 +380,7 @@ export default function CountdownSection() {
   const spriteCanvasRef = useRef(null);
   const spriteLoaded = useRef(false);
 
-  const targetDate = '2026-12-12T09:00:00'; // Target wedding date
+  const targetDate = '2027-01-24T09:00:00+05:30'; // Target wedding date (IST)
 
   // Time ticks
   useEffect(() => {
@@ -372,8 +389,10 @@ export default function CountdownSection() {
       const difference = new Date(targetDate).getTime() - now;
       if (difference <= 0) {
         setTimeLeft({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+        setIsWeddingDay(true);
         return;
       }
+      setIsWeddingDay(false);
       const days = Math.floor(difference / (1000 * 60 * 60 * 24));
       const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
       const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
@@ -582,19 +601,19 @@ export default function CountdownSection() {
   }, []);
 
   // Trigger celebration confetti shower
-  const emitCelebrationConfetti = () => {
+  const emitCelebrationConfetti = useCallback(() => {
     const width = window.innerWidth;
     const count = 280;
     const list = [];
 
     for (let i = 0; i < count; i++) {
       const rand = Math.random();
-      let type = 'akshathai';
-      let color = '';
-      let sz = 0;
-      let grav = 0;
-      let fric = 0;
-      let sp = 0;
+      let type;
+      let color;
+      let sz;
+      let grav;
+      let fric;
+      let sp;
 
       const x = width * 0.1 + Math.random() * (width * 0.8);
       const y = -40 - Math.random() * 240;
@@ -641,12 +660,16 @@ export default function CountdownSection() {
     }
 
     particlesRef.current.push(...list);
-  };
+  }, []);
 
-  // Check if all cards are scratched
-  useEffect(() => {
-    if (daysScratched && hoursScratched && minutesScratched && secondsScratched && !hasCelebrated) {
-      setHasCelebrated(true);
+  const markScratched = useCallback((key) => {
+    if (scratchedRef.current[key]) return;
+    scratchedRef.current = { ...scratchedRef.current, [key]: true };
+    setScratched(scratchedRef.current);
+
+    const { days, hours, minutes, seconds } = scratchedRef.current;
+    if (days && hours && minutes && seconds && !hasCelebratedRef.current) {
+      hasCelebratedRef.current = true;
       // Confetti shower with multiple bursts
       setTimeout(() => {
         emitCelebrationConfetti();
@@ -654,7 +677,12 @@ export default function CountdownSection() {
         setTimeout(() => emitCelebrationConfetti(), 1100);
       }, 500);
     }
-  }, [daysScratched, hoursScratched, minutesScratched, secondsScratched, hasCelebrated]);
+  }, [emitCelebrationConfetti]);
+
+  const handleDaysScratched = useCallback(() => markScratched('days'), [markScratched]);
+  const handleHoursScratched = useCallback(() => markScratched('hours'), [markScratched]);
+  const handleMinutesScratched = useCallback(() => markScratched('minutes'), [markScratched]);
+  const handleSecondsScratched = useCallback(() => markScratched('seconds'), [markScratched]);
 
   return (
     <section
@@ -700,59 +728,76 @@ export default function CountdownSection() {
         </motion.div>
       </div>
 
-      {/* Scratch Instructions */}
-      <div className="relative z-10 mb-10 flex items-center gap-2 px-4 py-2 bg-[#022116]/80 backdrop-blur-md rounded-full border border-[#dfb15b]/20 pointer-events-none text-[10px] sm:text-xs text-[#dfb15b] font-sans-luxury tracking-[0.2em] uppercase shadow-[0_4px_15px_rgba(0,0,0,0.3)]">
-        {/* Info Icon */}
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="12"
-          height="12"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="text-[#dfb15b]"
+      {isWeddingDay ? (
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.9 }}
+          className="relative z-10 max-w-xl mx-auto px-8 py-10 rounded-2xl border border-[#dfb15b]/40 bg-[#022116]/80 backdrop-blur-md text-center shadow-[0_10px_35px_rgba(0,0,0,0.45)] mb-12"
         >
-          <circle cx="12" cy="12" r="10" />
-          <path d="M12 16v-4" />
-          <path d="M12 8h.01" />
-        </svg>
-        <span>Gently scratch the golden seals to reveal the time</span>
-      </div>
+          <p className="text-[10px] sm:text-xs font-sans-luxury tracking-[0.35em] text-[#dfb15b] uppercase font-semibold mb-3">
+            ✦ Subhamastu ✦
+          </p>
+          <h3 className="text-3xl sm:text-5xl font-calligraphy text-[#fbf5df] mb-3">
+            Today is the Day!
+          </h3>
+          <p className="text-sm sm:text-base font-quote italic text-[#faf6f0]/80 leading-relaxed">
+            The auspicious moment has arrived. Join us with your love and blessings as Swagatika &amp; Albert begin their forever.
+          </p>
+        </motion.div>
+      ) : (
+        <>
+          {/* Scratch Instructions */}
+          <div className="relative z-10 mb-10 flex items-center gap-2 px-4 py-2 bg-[#022116]/80 backdrop-blur-md rounded-full border border-[#dfb15b]/20 pointer-events-none text-[10px] sm:text-xs text-[#dfb15b] font-sans-luxury tracking-[0.2em] uppercase shadow-[0_4px_15px_rgba(0,0,0,0.3)]">
+            {/* Info Icon */}
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="text-[#dfb15b]"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 16v-4" />
+              <path d="M12 8h.01" />
+            </svg>
+            <span>Gently scratch the golden seals to reveal the time</span>
+          </div>
 
-      {/* 4 Scratchable Cards Grid */}
-      <div className="relative z-10 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 md:gap-8 lg:gap-10 w-full max-w-4xl px-4 sm:px-6 mb-12">
-        <ScratchCard
-          label="DAYS"
-          value={timeLeft.days}
-          isScratched={daysScratched}
-          setIsScratched={setDaysScratched}
-          forceTrigger={forceTrigger}
-        />
-        <ScratchCard
-          label="HOURS"
-          value={timeLeft.hours}
-          isScratched={hoursScratched}
-          setIsScratched={setHoursScratched}
-          forceTrigger={forceTrigger}
-        />
-        <ScratchCard
-          label="MINUTES"
-          value={timeLeft.minutes}
-          isScratched={minutesScratched}
-          setIsScratched={setMinutesScratched}
-          forceTrigger={forceTrigger}
-        />
-        <ScratchCard
-          label="SECONDS"
-          value={timeLeft.seconds}
-          isScratched={secondsScratched}
-          setIsScratched={setSecondsScratched}
-          forceTrigger={forceTrigger}
-        />
-      </div>
+          {/* 4 Scratchable Cards Grid */}
+          <div className="relative z-10 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 md:gap-8 lg:gap-10 w-full max-w-4xl px-4 sm:px-6 mb-12">
+            <ScratchCard
+              label="DAYS"
+              value={timeLeft.days}
+              isScratched={scratched.days}
+              onScratched={handleDaysScratched}
+            />
+            <ScratchCard
+              label="HOURS"
+              value={timeLeft.hours}
+              isScratched={scratched.hours}
+              onScratched={handleHoursScratched}
+            />
+            <ScratchCard
+              label="MINUTES"
+              value={timeLeft.minutes}
+              isScratched={scratched.minutes}
+              onScratched={handleMinutesScratched}
+            />
+            <ScratchCard
+              label="SECONDS"
+              value={timeLeft.seconds}
+              isScratched={scratched.seconds}
+              onScratched={handleSecondsScratched}
+            />
+          </div>
+        </>
+      )}
     </section>
   );
 }

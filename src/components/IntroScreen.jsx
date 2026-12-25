@@ -1,71 +1,10 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { playChimeSound, playMusic } from '../utils/audio';
 
 // GOPURAM BACKGROUND IMAGES
-const gopuramMobile = '/assets/gopuram_mobile.png';
-const gopuramDesktop = '/assets/gopuram_desktop.png';
-
-// Global audio control helper variables
-let audioCtx = null;
-let bgAudio = null;
-
-export function playChimeSound() {
-  try {
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContextClass) return;
-    const ctx = new AudioContextClass();
-    const now = ctx.currentTime;
-    const freqs = [587.33, 880, 1174.66, 1318.51, 1567.98]; // D5, A5, D6, E6, G6
-    freqs.forEach((freq, index) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, now);
-      osc.frequency.exponentialRampToValueAtTime(freq + (Math.random() * 4 - 2), now + 1.5);
-      const decayTime = 1.2 - index * 0.15;
-      gain.gain.setValueAtTime(0, now);
-      gain.gain.linearRampToValueAtTime(0.15 / freqs.length, now + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + decayTime);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + decayTime + 0.1);
-    });
-  } catch (err) {
-    console.warn('Chime synthesis failed:', err);
-  }
-}
-
-export function playMusic() {
-  try {
-    if (!audioCtx) {
-      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    }
-    if (audioCtx.state === 'suspended') {
-      audioCtx.resume();
-    }
-    if (!bgAudio) {
-      bgAudio = new Audio('/song.mp3');
-      bgAudio.loop = true;
-      bgAudio.volume = 0.5;
-    }
-    bgAudio.play().catch((err) => {
-      console.warn('Audio play failed or blocked:', err);
-    });
-  } catch (err) {
-    console.warn('Web Audio error:', err);
-  }
-}
-
-export function pauseMusic() {
-  if (bgAudio) {
-    try {
-      bgAudio.pause();
-    } catch (err) {
-      console.warn('Audio pause failed:', err);
-    }
-  }
-}
+const gopuramMobile = '/assets/gopuram_mobile.webp';
+const gopuramDesktop = '/assets/gopuram_desktop.webp';
 
 // Particle Effect Component (Falling petals, jasmine flowers, sparkles, leaves)
 function ParticleCanvas({ count = 45, interactive = true }) {
@@ -103,9 +42,9 @@ function ParticleCanvas({ count = 45, interactive = true }) {
     const createParticle = (width, height, isInitial = false) => {
       const rand = Math.random();
       let type = 'rose';
-      if (rand > 0.7) type = 'jasmine';
+      if (rand > 0.95) type = 'leaf';
       else if (rand > 0.85) type = 'sparkle';
-      else if (rand > 0.95) type = 'leaf';
+      else if (rand > 0.65) type = 'jasmine';
 
       return {
         id: Math.random(),
@@ -273,13 +212,14 @@ function ParticleCanvas({ count = 45, interactive = true }) {
 // Lock Screen / Intro Screen Component
 export default function IntroScreen({ onUnlock }) {
   const [isUnlocked, setIsUnlocked] = useState(false);
-  const [layoutMode, setLayoutMode] = useState('desktop');
+  const [layoutMode, setLayoutMode] = useState(() =>
+    typeof window !== 'undefined' && window.innerWidth < 768 ? 'mobile' : 'desktop'
+  );
 
   useEffect(() => {
     const checkViewport = () => {
       setLayoutMode(window.innerWidth < 768 ? 'mobile' : 'desktop');
     };
-    checkViewport();
     window.addEventListener('resize', checkViewport);
     return () => window.removeEventListener('resize', checkViewport);
   }, []);

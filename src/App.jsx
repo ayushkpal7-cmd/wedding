@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import IntroScreen, { playMusic, pauseMusic } from './components/IntroScreen';
+import { useState, useEffect } from 'react';
+import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
+import IntroScreen from './components/IntroScreen';
+import { playMusic, pauseMusic } from './utils/audio';
 import AudioPlayer from './components/AudioPlayer';
 import HeroSection from './components/HeroSection';
 import CountdownSection from './components/CountdownSection';
@@ -56,6 +57,7 @@ export default function App() {
   };
 
   return (
+    <MotionConfig reducedMotion="user">
     <div id="wedding_invitation_app" className="min-h-screen bg-[#320308] select-none text-white antialiased">
       <AnimatePresence mode="wait">
         {unlocked ? (
@@ -92,7 +94,7 @@ export default function App() {
                 </p>
                 <div className="h-[1px] w-12 bg-[#dfb15b]/20 mx-auto my-4" />
                 <p className="text-[9px] font-sans-luxury opacity-35 uppercase tracking-[0.2em] pt-2">
-                  © 2026 Albert & Swagatika Wedding • Crafted with devotion
+                  © 2027 Swagatika & Albert Wedding • Crafted with devotion
                 </p>
               </div>
             </footer>
@@ -102,5 +104,6 @@ export default function App() {
         )}
       </AnimatePresence>
     </div>
+    </MotionConfig>
   );
 }

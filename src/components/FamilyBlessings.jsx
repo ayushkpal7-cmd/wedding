@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { OrnateDivider } from './HeroSection';
 
@@ -57,7 +56,7 @@ export default function FamilyBlessings() {
             {/* Desktop Divider line */}
             <div className="hidden md:block absolute left-1/2 top-4 bottom-4 w-[1px] bg-gradient-to-b from-[#dfb15b]/10 via-[#dfb15b]/35 to-[#dfb15b]/10 -translate-x-1/2" />
 
-            {/* Groom's Parents (Left Column) */}
+            {/* Bride's Parents (Left Column) */}
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -67,21 +66,21 @@ export default function FamilyBlessings() {
               className="flex flex-col items-center"
             >
               <div className="w-10 h-10 rounded-full border border-[#dfb15b]/30 flex items-center justify-center mb-6 text-[#dfb15b] opacity-80 backdrop-blur-sm shadow-[0_4px_10px_rgba(0,0,0,0.3)]">
-                <span className="font-serif-royal text-sm font-semibold">G</span>
+                <span className="font-serif-royal text-sm font-semibold">B</span>
               </div>
               <h3 className="text-xl md:text-2xl font-serif-elegant font-medium tracking-wide text-[#fbf5df]">
-                Mr. & Mrs. Rajendran
+                Mr. Abanikanta Pal &amp; Mrs. Susama M. Pal
               </h3>
               <p className="text-[10px] md:text-xs tracking-[0.25em] font-sans-luxury text-[#dfb15b] uppercase mt-2 font-semibold">
-                Parents of the Groom
+                Parents of the Bride
               </p>
               <div className="h-[1px] w-12 bg-[#dfb15b]/30 my-4" />
               <p className="text-sm md:text-base text-[#faf6f0]/70 italic font-body max-w-xs leading-relaxed tracking-wider">
-                Tracing ancestral roots from Tuticorin, seeking to unite two grand families with ancient traditional virtues.
+                Tracing ancestral roots from Odisha, offering their cherished daughter under pure love and divine warmth.
               </p>
             </motion.div>
 
-            {/* Bride's Parents (Right Column) */}
+            {/* Groom's Parents (Right Column) */}
             <motion.div
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -91,17 +90,17 @@ export default function FamilyBlessings() {
               className="flex flex-col items-center"
             >
               <div className="w-10 h-10 rounded-full border border-[#dfb15b]/30 flex items-center justify-center mb-6 text-[#dfb15b] opacity-80 backdrop-blur-sm shadow-[0_4px_10px_rgba(0,0,0,0.3)]">
-                <span className="font-serif-royal text-sm font-semibold">B</span>
+                <span className="font-serif-royal text-sm font-semibold">G</span>
               </div>
               <h3 className="text-xl md:text-2xl font-serif-elegant font-medium tracking-wide text-[#fbf5df]">
-                Mr. & Mrs. Pal
+                Mr. Jawaharshah Fdo &amp; Mrs. Sahaya Yogarani
               </h3>
               <p className="text-[10px] md:text-xs tracking-[0.25em] font-sans-luxury text-[#dfb15b] uppercase mt-2 font-semibold">
-                Parents of the Bride
+                Parents of the Groom
               </p>
               <div className="h-[1px] w-12 bg-[#dfb15b]/30 my-4" />
               <p className="text-sm md:text-base text-[#faf6f0]/70 italic font-body max-w-xs leading-relaxed tracking-wider">
-                Tracing ancestral roots from Bangalore, offering their cherished daughter under pure love and divine warmth.
+                Tracing ancestral roots from Tuticorin, seeking to unite two grand families with ancient traditional virtues.
               </p>
             </motion.div>
           </div>
@@ -124,17 +123,17 @@ export default function FamilyBlessings() {
             <OrnateDivider className="opacity-70 !my-4" />
             <div className="mt-6 flex flex-col md:flex-row items-center gap-2 md:gap-6">
               <span className="text-2xl md:text-4xl font-serif-royal font-bold text-[#fbf5df] tracking-widest">
-                ALBERT
+                SWAGATIKA
               </span>
               <span className="text-[#dfb15b] font-serif-elegant italic text-xl md:text-2xl">
                 &
               </span>
               <span className="text-2xl md:text-4xl font-serif-royal font-bold text-[#fbf5df] tracking-widest">
-                SWAGATIKA
+                ALBERT
               </span>
             </div>
             <p className="text-xs md:text-sm text-[#faf6f0]/60 font-sans-luxury tracking-[0.2em] uppercase mt-10">
-              Bangalore & Tuticorin • Friday & Saturday
+              Bangalore • Sunday
             </p>
           </motion.div>
         </div>

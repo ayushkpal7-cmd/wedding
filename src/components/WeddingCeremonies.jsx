@@ -1,62 +1,26 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { OrnateDivider } from './HeroSection';
 
 const ceremonies = [
   {
-    id: "eve_reception",
-    title: "Mappillai Azhaippu & Welcome",
-    subtitle: "Welcoming the groom with royal traditional honours and celebration.",
-    date: "Friday, 11 December 2026",
-    time: "6:00 PM onwards",
-    venueName: "Tuticorin Grand Palace",
-    venueAddress: "Beach Road, Tuticorin, Tamil Nadu 628001",
-    googleMapsUrl: "https://maps.google.com/?q=Tuticorin+Grand+Palace+Beach+Road+Tuticorin",
-    description: "An evening of festive music, classical dance, and royal South Indian delicacies as the families unite and welcome the groom."
-  },
-  {
-    id: "kasi_yatra",
-    title: "Kasi Yatra & Vratham",
-    subtitle: "The sacred journey of asceticism, and the sweet return to family life.",
-    date: "Saturday, 12 December 2026",
-    time: "6:30 AM",
-    venueName: "The Golden Pavilion, Palace Grounds",
-    venueAddress: "Jayachamaraja Wodeyar Road, Bangalore, Karnataka 560006",
-    googleMapsUrl: "https://maps.google.com/?q=The+Golden+Pavilion+Palace+Grounds+Bangalore",
-    description: "The groom embarks on a symbolic journey to Kasi, only to be stopped by the bride’s father, who offers his daughter’s hand in holy matrimony."
-  },
-  {
-    id: "unjal",
-    title: "Unjal (The Swing Ceremony)",
-    subtitle: "Swaying to traditional songs while warding off evil spirits.",
-    date: "Saturday, 12 December 2026",
-    time: "8:00 AM",
-    venueName: "Grand Courtyard Hall",
-    venueAddress: "The Golden Pavilion, Palace Grounds, Bangalore",
-    googleMapsUrl: "https://maps.google.com/?q=The+Golden+Pavilion+Palace+Grounds+Bangalore",
-    description: "The couple sits on a beautifully decorated wooden swing (Unjal), fed milk and bananas by the elders, while women sing traditional wedding ragas."
-  },
-  {
     id: "muhurtham",
     title: "Mangala Muhurtham",
     subtitle: "The divine binding knot of three rounds under sacred chants.",
-    date: "Saturday, 12 December 2026",
-    time: "9:00 AM - 10:30 AM",
-    venueName: "Main Mandapam Hall",
-    venueAddress: "The Golden Pavilion, Palace Grounds, Bangalore",
-    googleMapsUrl: "https://maps.google.com/?q=The+Golden+Pavilion+Palace+Grounds+Bangalore",
-    description: "The auspicious moment where the Thali (Mangalsutra) is tied around the bride’s neck under the resonant beats of Nadaswaram, followed by Sapthapadi."
+    date: "Sunday, 24 January 2027",
+    time: "9:00 AM - 12:00 PM",
+    venueName: "Shri Nandi Bhogeshwaran Temple",
+    venueAddress: "Bangalore, Karnataka",
+    googleMapsUrl: "https://maps.app.goo.gl/veKyVGdtjc3auwd97"
   },
   {
     id: "reception",
-    title: "Grand Rajayogam Feast",
-    subtitle: "A celebratory traditional wedding luncheon served on fresh plantain leaves.",
-    date: "Saturday, 12 December 2026",
+    title: "Reception",
+    subtitle: "A celebratory gathering of love, blessings, and festive dining.",
+    date: "Sunday, 24 January 2027",
     time: "12:00 PM onwards",
-    venueName: "The Royal Banquet Pavilion",
-    venueAddress: "The Golden Pavilion, Palace Grounds, Bangalore",
-    googleMapsUrl: "https://maps.google.com/?q=The+Golden+Pavilion+Palace+Grounds+Bangalore",
-    description: "Celebrate our first union as husband and wife with a grand traditional South Indian feast prepared by royal temple chefs."
+    venueName: "Nature Soul Resort",
+    venueAddress: "Near Shri Nandi Bhogeshwaran Temple, Bangalore, Karnataka",
+    googleMapsUrl: "https://maps.app.goo.gl/m3atTwVbDkRPhXpU9?g_st=aw"
   }
 ];
 
