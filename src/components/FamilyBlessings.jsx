@@ -5,7 +5,7 @@ export default function FamilyBlessings() {
   return (
     <section
       id="parents_section"
-      className="relative min-h-screen w-full flex flex-col justify-center items-center bg-[#01140d] text-white py-24 px-6 md:px-12 overflow-hidden select-none"
+      className="relative min-h-[100dvh] w-full flex flex-col justify-center items-center bg-[#01140d] text-white py-24 px-6 md:px-12 overflow-hidden select-none"
     >
       {/* Background Gradients */}
       <div className="absolute inset-0 z-0">
@@ -47,7 +47,7 @@ export default function FamilyBlessings() {
             viewport={{ once: true }}
             transition={{ duration: 1.2 }}
             style={{ willChange: 'transform, opacity' }}
-            className="text-[10px] md:text-xs tracking-[0.4em] uppercase text-[#dfb15b]/90 font-sans-luxury mb-12 font-semibold"
+            className="text-[11px] md:text-xs tracking-[0.3em] sm:tracking-[0.4em] uppercase text-[#dfb15b]/90 font-sans-luxury mb-12 font-semibold"
           >
             ✦ &nbsp; With the divine blessings of our ancestors &nbsp; ✦
           </motion.p>

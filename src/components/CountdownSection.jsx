@@ -299,7 +299,7 @@ function ScratchCard({ label, value, isScratched, onScratched }) {
 
   return (
     <div className="flex flex-col items-center" id={`scratch-circle-parent-${label}`}>
-      <div className="w-[110px] h-[110px] sm:w-[130px] sm:h-[130px] md:w-44 md:h-44 lg:w-48 lg:h-48 rounded-full p-[3px] bg-gradient-to-br from-[#dfb15b] via-[#043321] to-[#b38428] relative flex items-center justify-center shadow-[0_8px_20px_rgba(0,0,0,0.6)] group overflow-hidden">
+      <div className="w-[118px] h-[118px] sm:w-[130px] sm:h-[130px] md:w-44 md:h-44 lg:w-48 lg:h-48 rounded-full p-[3px] bg-gradient-to-br from-[#dfb15b] via-[#043321] to-[#b38428] relative flex items-center justify-center shadow-[0_8px_20px_rgba(0,0,0,0.6)] group overflow-hidden">
         {/* Underneath value display */}
         <div className="w-full h-full rounded-full bg-gradient-to-br from-[#021f14] to-[#01140d] flex flex-col items-center justify-center p-2 text-center">
           <div className="absolute inset-1.5 sm:inset-2 border border-[#dfb15b]/15 rounded-full pointer-events-none" />
@@ -325,7 +325,7 @@ function ScratchCard({ label, value, isScratched, onScratched }) {
           >
             {value.toString().padStart(2, '0')}
           </motion.span>
-          <span className="text-[8px] sm:text-[10px] md:text-xs font-sans-luxury tracking-[0.2em] text-[#dfb15b] font-medium mt-1">
+          <span className="text-[10px] sm:text-[11px] md:text-xs font-sans-luxury tracking-[0.18em] sm:tracking-[0.2em] text-[#dfb15b] font-medium mt-1">
             {label}
           </span>
         </div>
@@ -687,7 +687,7 @@ export default function CountdownSection() {
   return (
     <section
       id="countdown_section"
-      className="relative min-h-screen w-full flex flex-col justify-center items-center bg-gradient-to-b from-[#01140e] via-[#043321] to-[#01140e] text-white py-24 px-4 overflow-hidden select-none"
+      className="relative min-h-[100dvh] w-full flex flex-col justify-center items-center bg-gradient-to-b from-[#01140e] via-[#043321] to-[#01140e] text-white py-24 px-4 overflow-hidden select-none"
     >
       {/* Floating Canvas for Confetti */}
       <canvas ref={canvasRef} className="absolute inset-0 pointer-events-none z-50 w-full h-full block" />

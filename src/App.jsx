@@ -58,7 +58,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-    <div id="wedding_invitation_app" className="min-h-screen bg-[#320308] select-none text-white antialiased">
+    <div id="wedding_invitation_app" className="min-h-[100dvh] bg-[#320308] select-none text-white antialiased">
       <AnimatePresence mode="wait">
         {unlocked ? (
           <motion.main
@@ -93,7 +93,7 @@ export default function App() {
                   Thank you for being a part of our sacred union.
                 </p>
                 <div className="h-[1px] w-12 bg-[#dfb15b]/20 mx-auto my-4" />
-                <p className="text-[9px] font-sans-luxury opacity-35 uppercase tracking-[0.2em] pt-2">
+                <p className="text-[10px] font-sans-luxury opacity-45 uppercase tracking-[0.2em] pt-2">
                   © 2027 Swagatika & Albert Wedding • Crafted with devotion
                 </p>
               </div>

@@ -62,7 +62,7 @@ export default function HeroSection() {
   return (
     <section
       id="hero_section"
-      className="relative min-h-screen w-full flex flex-col justify-between items-center bg-gradient-to-b from-[#1b0305] via-[#3d060c] to-[#120102] text-white overflow-hidden select-none px-6 pt-20 pb-12"
+      className="relative min-h-[100dvh] w-full flex flex-col justify-between items-center bg-gradient-to-b from-[#1b0305] via-[#3d060c] to-[#120102] text-white overflow-hidden select-none px-4 sm:px-6 pt-20 pb-[max(2.5rem,env(safe-area-inset-bottom))]"
     >
       {/* Background and Overlays */}
       <div className="absolute inset-0 z-0 pointer-events-none">
@@ -146,7 +146,7 @@ export default function HeroSection() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.25, ease: 'easeOut' }}
               style={{ willChange: 'transform, opacity' }}
-              className="text-7xl sm:text-8xl md:text-[9.5rem] font-normal font-wedding-names text-[#fbf5df] drop-shadow-[0_4px_20px_rgba(0,0,0,0.98)] drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] select-all tracking-normal leading-none py-3"
+              className="text-6xl sm:text-8xl md:text-[9.5rem] font-normal font-wedding-names text-[#fbf5df] drop-shadow-[0_4px_20px_rgba(0,0,0,0.98)] drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] select-all tracking-normal leading-none py-3"
             >
               Swagatika
             </motion.h1>
@@ -172,7 +172,7 @@ export default function HeroSection() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.35, ease: 'easeOut' }}
               style={{ willChange: 'transform, opacity' }}
-              className="text-7xl sm:text-8xl md:text-[9.5rem] font-normal font-wedding-names text-[#fbf5df] drop-shadow-[0_4px_20px_rgba(0,0,0,0.98)] drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] select-all tracking-normal leading-none py-3"
+              className="text-6xl sm:text-8xl md:text-[9.5rem] font-normal font-wedding-names text-[#fbf5df] drop-shadow-[0_4px_20px_rgba(0,0,0,0.98)] drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] select-all tracking-normal leading-none py-3"
             >
               Albert
             </motion.h1>
@@ -196,17 +196,17 @@ export default function HeroSection() {
             transition={{ duration: 0.65, delay: 0.75 }}
             className="flex flex-col items-center gap-4"
           >
-            <div className="relative px-10 py-4 border-t border-b border-[#dfb15b]/50 bg-[#1b0305]/85 backdrop-blur-md flex items-center justify-center gap-5 text-[#fbf5df] font-serif-royal tracking-[0.3em] font-medium shadow-[0_10px_35px_rgba(0,0,0,0.6)] rounded-[2px]">
-              <span className="text-[#dfb15b] text-base select-none">✦</span>
+            <div className="relative px-5 sm:px-10 py-3.5 sm:py-4 border-t border-b border-[#dfb15b]/50 bg-[#1b0305]/85 backdrop-blur-md flex items-center justify-center gap-3 sm:gap-5 text-[#fbf5df] font-serif-royal tracking-[0.2em] sm:tracking-[0.3em] font-medium shadow-[0_10px_35px_rgba(0,0,0,0.6)] rounded-[2px]">
+              <span className="text-[#dfb15b] text-sm sm:text-base select-none">✦</span>
               <div className="flex flex-col items-center gap-0.5">
-                <span className="text-[8px] font-sans-luxury tracking-[0.5em] text-[#dfb15b]/70 uppercase">
+                <span className="text-[10px] font-sans-luxury tracking-[0.35em] sm:tracking-[0.5em] text-[#dfb15b]/80 uppercase">
                   Save the Date
                 </span>
-                <span className="text-base sm:text-lg md:text-xl tracking-[0.3em]">
+                <span className="text-sm sm:text-lg md:text-xl tracking-[0.18em] sm:tracking-[0.3em] whitespace-nowrap">
                   24 · JANUARY · 2027
                 </span>
               </div>
-              <span className="text-[#dfb15b] text-base select-none">✦</span>
+              <span className="text-[#dfb15b] text-sm sm:text-base select-none">✦</span>
               {/* Gold borders */}
               <div className="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-[#dfb15b]/70" />
               <div className="absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2 border-[#dfb15b]/70" />
@@ -221,7 +221,7 @@ export default function HeroSection() {
                 rel="noopener noreferrer"
                 whileHover={{ scale: 1.03, boxShadow: '0 0 15px rgba(223, 177, 91, 0.3)' }}
                 whileTap={{ scale: 0.98 }}
-                className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border border-[#dfb15b]/35 hover:border-[#dfb15b]/80 bg-gradient-to-r from-[#2c0407] to-[#120102] text-[#dfb15b] hover:text-[#fbf5df] font-sans-luxury text-[9px] sm:text-[10px] tracking-[0.18em] uppercase transition-all duration-300 shadow-[0_5px_15px_rgba(0,0,0,0.4)] cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full border border-[#dfb15b]/35 hover:border-[#dfb15b]/80 bg-gradient-to-r from-[#2c0407] to-[#120102] text-[#dfb15b] hover:text-[#fbf5df] font-sans-luxury text-[10px] sm:text-[11px] tracking-[0.15em] sm:tracking-[0.18em] uppercase transition-all duration-300 shadow-[0_5px_15px_rgba(0,0,0,0.4)] cursor-pointer"
               >
                 <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-none stroke-current" strokeWidth="2">
                   <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
@@ -238,7 +238,7 @@ export default function HeroSection() {
                 onClick={downloadWeddingIcs}
                 whileHover={{ scale: 1.03, boxShadow: '0 0 15px rgba(223, 177, 91, 0.3)' }}
                 whileTap={{ scale: 0.98 }}
-                className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border border-[#dfb15b]/35 hover:border-[#dfb15b]/80 bg-gradient-to-r from-[#2c0407] to-[#120102] text-[#dfb15b] hover:text-[#fbf5df] font-sans-luxury text-[9px] sm:text-[10px] tracking-[0.18em] uppercase transition-all duration-300 shadow-[0_5px_15px_rgba(0,0,0,0.4)] cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full border border-[#dfb15b]/35 hover:border-[#dfb15b]/80 bg-gradient-to-r from-[#2c0407] to-[#120102] text-[#dfb15b] hover:text-[#fbf5df] font-sans-luxury text-[10px] sm:text-[11px] tracking-[0.15em] sm:tracking-[0.18em] uppercase transition-all duration-300 shadow-[0_5px_15px_rgba(0,0,0,0.4)] cursor-pointer"
               >
                 <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-none stroke-current" strokeWidth="2">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -261,7 +261,7 @@ export default function HeroSection() {
           className="flex flex-col items-center gap-1 cursor-pointer select-none group"
           onClick={handleScrollDown}
         >
-          <span className="text-[10px] uppercase font-sans-luxury tracking-[0.3em] font-semibold text-[#dfb15b] group-hover:text-white transition-colors">
+          <span className="text-[11px] uppercase font-sans-luxury tracking-[0.3em] font-semibold text-[#dfb15b] group-hover:text-white transition-colors">
             Scroll to Explore
           </span>
           {/* Chevron down icon */}

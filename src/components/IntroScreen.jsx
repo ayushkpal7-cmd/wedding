@@ -242,7 +242,7 @@ export default function IntroScreen({ onUnlock }) {
   return (
     <motion.div
       id="intro_screen_container"
-      className="fixed inset-0 h-screen w-screen z-50 overflow-hidden bg-black select-none"
+      className="fixed inset-0 h-[100dvh] w-screen z-50 overflow-hidden bg-black select-none"
       initial={{ clipPath: 'circle(150% at 50% 75%)' }}
       exit={{ clipPath: 'circle(0% at 50% 75%)', opacity: 0 }}
       transition={{ duration: 1.6, ease: [0.76, 0, 0.24, 1] }}
@@ -291,7 +291,7 @@ export default function IntroScreen({ onUnlock }) {
       <ParticleCanvas count={layoutMode === 'mobile' ? 25 : 55} interactive={!isUnlocked} />
 
       {/* Header greetings */}
-      <div id="greetings_header" className="absolute top-12 inset-x-0 flex flex-col items-center justify-center text-center z-20 px-6">
+      <div id="greetings_header" className="absolute top-[max(2.5rem,env(safe-area-inset-top))] sm:top-12 inset-x-0 flex flex-col items-center justify-center text-center z-20 px-6">
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -300,7 +300,7 @@ export default function IntroScreen({ onUnlock }) {
         >
           <div className="flex items-center gap-3 mb-1">
             <span className="h-[1px] w-8 bg-gradient-to-r from-transparent to-[#dfb15b]" />
-            <span className="text-[#dfb15b]/60 text-[8px] font-sans-luxury tracking-[0.5em] uppercase">Sacred Union</span>
+            <span className="text-[#dfb15b]/70 text-[10px] font-sans-luxury tracking-[0.4em] uppercase">Sacred Union</span>
             <span className="h-[1px] w-8 bg-gradient-to-l from-transparent to-[#dfb15b]" />
           </div>
           <span className="text-[#dfb15b] text-lg md:text-2xl tracking-[0.15em] font-serif-royal drop-shadow-[0_2px_8px_rgba(223,177,91,0.4)]">
@@ -310,7 +310,7 @@ export default function IntroScreen({ onUnlock }) {
       </div>
 
       {/* Royal Wax Seal Click Area */}
-      <div id="interactive_wax_seal_area" className="absolute bottom-20 inset-x-0 flex flex-col items-center justify-center z-30 px-6 text-center">
+      <div id="interactive_wax_seal_area" className="absolute bottom-[max(3.5rem,calc(env(safe-area-inset-bottom)+2.5rem))] sm:bottom-20 inset-x-0 flex flex-col items-center justify-center z-30 px-6 text-center">
         <div className="relative flex items-center justify-center">
           <AnimatePresence>
             {!isUnlocked && (
@@ -455,12 +455,12 @@ export default function IntroScreen({ onUnlock }) {
           transition={{ duration: 0.5 }}
           className="mt-6 flex flex-col items-center gap-3"
         >
-          <p className="text-[#dfb15b] text-[10px] md:text-xs tracking-[0.45em] font-sans-luxury uppercase font-semibold animate-pulse">
+          <p className="text-[#dfb15b] text-[11px] md:text-xs tracking-[0.35em] sm:tracking-[0.45em] font-sans-luxury uppercase font-semibold animate-pulse">
             Tap to Open the Invitation
           </p>
           <div className="flex items-center gap-2">
             <span className="h-[1px] w-8 bg-gradient-to-r from-transparent to-[#dfb15b]/60" />
-            <span className="text-[#dfb15b]/40 text-[8px]">✦</span>
+            <span className="text-[#dfb15b]/50 text-[10px]">✦</span>
             <span className="h-[1px] w-8 bg-gradient-to-l from-transparent to-[#dfb15b]/60" />
           </div>
         </motion.div>

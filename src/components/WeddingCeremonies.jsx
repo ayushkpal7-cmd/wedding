@@ -28,7 +28,7 @@ export default function WeddingCeremonies() {
   return (
     <section
       id="events_section"
-      className="relative min-h-screen w-full flex flex-col items-center bg-[#150103] text-white py-24 px-6 md:px-12 overflow-hidden select-none"
+      className="relative min-h-[100dvh] w-full flex flex-col items-center bg-[#150103] text-white py-24 px-6 md:px-12 overflow-hidden select-none"
     >
       {/* Background Overlays & rotating mandala line */}
       <div className="absolute inset-0 z-0">
@@ -150,7 +150,7 @@ export default function WeddingCeremonies() {
                       href={c.googleMapsUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-1.5 text-[10px] md:text-xs tracking-widest font-sans-luxury font-medium border border-[#dfb15b]/30 hover:border-[#dfb15b]/82 bg-[#2c0407] hover:bg-[#dfb15b]/10 text-[#dfb15b] hover:text-white rounded-full transition-all duration-300"
+                      className="inline-flex items-center gap-2 px-4 py-2 text-[11px] md:text-xs tracking-widest font-sans-luxury font-medium border border-[#dfb15b]/30 hover:border-[#dfb15b]/82 bg-[#2c0407] hover:bg-[#dfb15b]/10 text-[#dfb15b] hover:text-white rounded-full transition-all duration-300"
                     >
                       <span>Google Map Location</span>
                       <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="opacity-80">

@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 
 export default function AudioPlayer({ isMusicPlaying, onToggleMusic }) {
   return (
-    <div className="fixed top-8 right-8 md:top-12 md:right-12 z-20">
+    <div className="fixed top-[max(1rem,env(safe-area-inset-top))] right-[max(1rem,env(safe-area-inset-right))] sm:top-8 sm:right-8 md:top-12 md:right-12 z-20">
       <motion.button
         onClick={onToggleMusic}
         className="p-3.5 rounded-full border border-[#dfb15b]/35 bg-[#1b0305]/95 backdrop-blur-md text-[#dfb15b] hover:text-[#fbf5df] hover:border-[#dfb15b]/60 transition-all shadow-[0_6px_20px_rgba(0,0,0,0.5)] cursor-pointer"

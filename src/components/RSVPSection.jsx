@@ -146,7 +146,7 @@ export default function RSVPSection() {
   return (
     <section
       id="rsvp_section"
-      className="relative min-h-screen w-full flex flex-col justify-center items-center bg-[#01140e] text-white py-24 px-6 md:px-12 overflow-hidden select-none"
+      className="relative min-h-[100dvh] w-full flex flex-col justify-center items-center bg-[#01140e] text-white py-24 px-4 sm:px-6 md:px-12 overflow-hidden select-none"
     >
       {/* Background and Ornate items */}
       <div className="absolute inset-0 z-0">
@@ -189,7 +189,7 @@ export default function RSVPSection() {
             viewport={{ once: true }}
             transition={{ duration: 1.2, delay: 0.1 }}
             style={{ willChange: 'transform, opacity' }}
-            className="relative p-6 md:p-8 rounded-2xl border border-white/10 bg-white/5 hover:border-[#dfb15b]/30 backdrop-blur-lg shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95)] transition-all duration-500 overflow-hidden"
+            className="relative p-5 sm:p-6 md:p-8 rounded-2xl border border-white/10 bg-white/5 hover:border-[#dfb15b]/30 backdrop-blur-lg shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95)] transition-all duration-500 overflow-hidden"
           >
             {/* Ornate corner borders */}
             <div className="absolute top-0 left-0 w-8 h-8 border-t border-l border-[#dfb15b]/30 rounded-tl-xl pointer-events-none" />
@@ -246,7 +246,7 @@ export default function RSVPSection() {
                         onChange={(e) => setName(e.target.value)}
                         onFocus={() => setFocusedField("name")}
                         onBlur={() => setFocusedField(null)}
-                        className={`w-full bg-white/5 border pl-11 pr-4 py-3 text-sm rounded-xl focus:outline-none placeholder-stone-500 text-white font-sans-luxury tracking-wide select-text transition-all duration-300
+                        className={`w-full bg-white/5 border pl-11 pr-4 py-3 text-base sm:text-sm rounded-xl focus:outline-none placeholder-stone-500 text-white font-sans-luxury tracking-wide select-text transition-all duration-300
                           ${focusedField === "name" ? "border-[#dfb15b] ring-1 ring-[#dfb15b]/30 bg-white/10" : "border-white/10 hover:border-white/20"}`}
                       />
                     </div>
@@ -270,7 +270,7 @@ export default function RSVPSection() {
                         onFocus={() => setFocusedField("phone")}
                         onBlur={() => setFocusedField(null)}
                         maxLength={30}
-                        className={`w-full bg-white/5 border pl-11 pr-4 py-3 text-sm rounded-xl focus:outline-none placeholder-stone-500 text-white font-sans-luxury tracking-wide select-text transition-all duration-300
+                        className={`w-full bg-white/5 border pl-11 pr-4 py-3 text-base sm:text-sm rounded-xl focus:outline-none placeholder-stone-500 text-white font-sans-luxury tracking-wide select-text transition-all duration-300
                           ${focusedField === "phone" ? "border-[#dfb15b] ring-1 ring-[#dfb15b]/30 bg-white/10" : "border-white/10 hover:border-white/20"}`}
                       />
                     </div>
@@ -295,7 +295,7 @@ export default function RSVPSection() {
                           onChange={(e) => setAttendees(Number(e.target.value))}
                           onFocus={() => setFocusedField("count")}
                           onBlur={() => setFocusedField(null)}
-                          className={`w-full bg-white/5 border pl-11 pr-4 py-3 text-sm rounded-xl focus:outline-none text-white font-sans-luxury appearance-none transition-all duration-300
+                          className={`w-full bg-white/5 border pl-11 pr-4 py-3 text-base sm:text-sm rounded-xl focus:outline-none text-white font-sans-luxury appearance-none transition-all duration-300
                             ${attending === "no" ? "opacity-40 cursor-not-allowed" : "cursor-pointer"}
                             ${focusedField === "count" ? "border-[#dfb15b] ring-1 ring-[#dfb15b]/30 bg-white/10" : "border-white/10 hover:border-white/20"}`}
                         >
@@ -317,7 +317,7 @@ export default function RSVPSection() {
                         <button
                           type="button"
                           onClick={() => setAttending("yes")}
-                          className={`py-3 text-xs tracking-wider rounded-xl font-sans-luxury uppercase font-semibold cursor-pointer border transition-all duration-300
+                          className={`py-3 px-2 text-[11px] sm:text-xs tracking-wider leading-tight rounded-xl font-sans-luxury uppercase font-semibold cursor-pointer border transition-all duration-300
                             ${attending === "yes" ? "bg-[#dfb15b]/20 border-[#dfb15b] text-[#dfb15b] shadow-[0_0_15px_rgba(223,177,91,0.15)]" : "bg-white/5 border-white/10 text-stone-400 hover:border-[#dfb15b]/30 hover:bg-[#dfb15b]/5"}`}
                         >
                           YES, JOYFULLY
@@ -325,7 +325,7 @@ export default function RSVPSection() {
                         <button
                           type="button"
                           onClick={() => setAttending("no")}
-                          className={`py-3 text-xs tracking-wider rounded-xl font-sans-luxury uppercase font-semibold cursor-pointer border transition-all duration-300
+                          className={`py-3 px-2 text-[11px] sm:text-xs tracking-wider leading-tight rounded-xl font-sans-luxury uppercase font-semibold cursor-pointer border transition-all duration-300
                             ${attending === "no" ? "bg-[#ef4444]/15 border-[#ef4444]/60 text-red-400 shadow-[0_0_15px_rgba(239,68,68,0.15)]" : "bg-white/5 border-white/10 text-stone-400 hover:border-[#dfb15b]/30 hover:bg-[#dfb15b]/5"}`}
                         >
                           SADLY, NO
@@ -350,7 +350,7 @@ export default function RSVPSection() {
                             key={opt.value}
                             type="button"
                             onClick={() => setEvents(opt.value)}
-                            className={`py-2 text-[10px] md:text-xs tracking-wider rounded-lg font-sans-luxury uppercase font-medium cursor-pointer border transition-all duration-300
+                            className={`py-2 px-1.5 min-h-[42px] flex items-center justify-center text-center text-[10px] sm:text-xs tracking-wide sm:tracking-wider leading-tight rounded-lg font-sans-luxury uppercase font-medium cursor-pointer border transition-all duration-300
                               ${events === opt.value ? "bg-[#dfb15b]/15 border-[#dfb15b] text-[#dfb15b] shadow-[0_0_10px_rgba(223,177,91,0.1)]" : "bg-white/5 border-white/10 text-[#faf6f0]/50 hover:border-[#dfb15b]/30"}`}
                           >
                             {opt.label}
@@ -371,7 +371,7 @@ export default function RSVPSection() {
                           key={opt}
                           type="button"
                           onClick={() => setSide(opt)}
-                          className={`py-2 text-[10px] md:text-xs tracking-wider rounded-lg font-sans-luxury uppercase font-medium cursor-pointer border transition-all duration-300
+                          className={`py-2 px-1.5 min-h-[42px] flex items-center justify-center text-center text-[10px] sm:text-xs tracking-wide sm:tracking-wider leading-tight rounded-lg font-sans-luxury uppercase font-medium cursor-pointer border transition-all duration-300
                             ${side === opt ? "bg-[#dfb15b]/15 border-[#dfb15b] text-[#dfb15b] shadow-[0_0_10px_rgba(223,177,91,0.1)]" : "bg-white/5 border-white/10 text-[#faf6f0]/50 hover:border-[#dfb15b]/30"}`}
                         >
                           {opt === "general" ? "Mutual Friend" : `${opt}'s family`}
@@ -398,7 +398,7 @@ export default function RSVPSection() {
                         onChange={(e) => setWishes(e.target.value)}
                         onFocus={() => setFocusedField("message")}
                         onBlur={() => setFocusedField(null)}
-                        className={`w-full bg-white/5 border pl-11 pr-4 py-3 text-sm rounded-xl focus:outline-none placeholder-stone-500 text-white font-sans-luxury tracking-wide select-text transition-all duration-300 resize-none
+                        className={`w-full bg-white/5 border pl-11 pr-4 py-3 text-base sm:text-sm rounded-xl focus:outline-none placeholder-stone-500 text-white font-sans-luxury tracking-wide select-text transition-all duration-300 resize-none
                           ${focusedField === "message" ? "border-[#dfb15b] ring-1 ring-[#dfb15b]/30 bg-white/10" : "border-white/10 hover:border-white/20"}`}
                       />
                     </div>
@@ -455,13 +455,13 @@ export default function RSVPSection() {
             <h3 className="text-xl md:text-2xl font-serif-elegant font-medium tracking-wider text-[#fbf5df]">
               Blessings Wall
             </h3>
-            <p className="text-[11px] text-[#faf6f0]/40 font-sans-luxury mt-1 uppercase tracking-wider">
+            <p className="text-[11px] text-[#faf6f0]/50 font-sans-luxury mt-1 uppercase tracking-wider">
               Traditional plaques from friends and family
             </p>
           </div>
 
-          {/* Scrolling Blessings Wall */}
-          <div className="flex-grow max-h-[420px] lg:max-h-[500px] overflow-y-auto pr-2 space-y-4">
+          {/* Scrolling Blessings Wall (natural page flow on mobile, scrollable panel on desktop) */}
+          <div className="flex-grow max-h-none lg:max-h-[500px] lg:overflow-y-auto lg:pr-2 space-y-4">
             <AnimatePresence>
               {blessings.map((b) => (
                 <motion.div
@@ -473,14 +473,14 @@ export default function RSVPSection() {
                   className="p-4 rounded-xl border border-white/10 bg-white/5 hover:border-[#dfb15b]/30 backdrop-blur-md shadow-[0_10px_25px_-5px_rgba(0,0,0,0.6)] transition-all duration-300 relative"
                 >
                   {/* Family representation tag */}
-                  <span className="absolute top-4 right-4 text-[9px] uppercase font-sans-luxury tracking-widest px-2 py-0.5 rounded border border-[#dfb15b]/25 bg-[#320308] text-[#dfb15b]">
+                  <span className="absolute top-4 right-4 text-[10px] uppercase font-sans-luxury tracking-wider px-2 py-0.5 rounded border border-[#dfb15b]/25 bg-[#320308] text-[#dfb15b]">
                     {b.side === "groom" ? "Groom Side" : b.side === "bride" ? "Bride Side" : "Well Wisher"}
                   </span>
                   
-                  <h4 className="text-xs font-sans-luxury font-bold tracking-wider text-[#dfb15b] max-w-[70%]">
+                  <h4 className="text-xs font-sans-luxury font-bold tracking-wider text-[#dfb15b] max-w-[65%]">
                     {b.guestName}
                   </h4>
-                  <p className="text-[10px] text-[#faf6f0]/40 font-sans-luxury uppercase mt-0.5">
+                  <p className="text-[11px] text-[#faf6f0]/50 font-sans-luxury uppercase mt-0.5">
                     {b.isAttending === "yes"
                       ? `${b.guestCount} ${b.guestCount === 1 ? "Guest" : "Guests"} • Attending`
                       : "Not Attending"}
