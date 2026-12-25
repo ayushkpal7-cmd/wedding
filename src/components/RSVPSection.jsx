@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { OrnateDivider } from './HeroSection';
 import { submitRSVPToSupabase } from '../lib/rsvpApi';
 
-const LOCAL_STORAGE_KEY = "wedding_rsvps_data";
+const LOCAL_STORAGE_KEY = "wedding_rsvps_data_v2";
 
 const defaultBlessings = [
   {
@@ -73,11 +73,9 @@ function addRSVP(item) {
 
 export default function RSVPSection() {
   const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
   const [attendees, setAttendees] = useState(1);
   const [attending, setAttending] = useState("yes");
   const [events, setEvents] = useState("both");
-  const [side, setSide] = useState("general");
   const [wishes, setWishes] = useState("");
   const [blessings, setBlessings] = useState(getStoredRSVPs);
   
@@ -96,11 +94,11 @@ export default function RSVPSection() {
 
     const payload = {
       guestName: name.trim(),
-      phone: phone.trim(),
+      phone: "",
       guestCount: attending === "yes" ? attendees : 0,
       isAttending: attending,
       events: attending === "yes" ? events : "none",
-      side,
+      side: "general",
       message: wishes.trim() || "Wishing you infinite love and blessings!"
     };
 
@@ -130,11 +128,9 @@ export default function RSVPSection() {
     
     // Clear form
     setName("");
-    setPhone("");
     setAttendees(1);
     setAttending("yes");
     setEvents("both");
-    setSide("general");
     setWishes("");
 
     // Reset success banner after 5.5 seconds
@@ -156,31 +152,35 @@ export default function RSVPSection() {
         <div className="absolute top-1/4 left-1/4 w-[60vw] h-[60vw] bg-radial from-[#dfb15b]/4 to-transparent pointer-events-none filter blur-3xl animate-pulse" />
       </div>
 
-      <div className="relative w-full max-w-5xl z-10 flex flex-col lg:flex-row items-stretch gap-12 lg:gap-16">
+      <div className="relative w-full max-w-5xl z-10 flex flex-col items-center">
+        {/* Centered Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1.2 }}
+          style={{ willChange: 'transform, opacity' }}
+          className="flex flex-col items-center mb-12 text-center"
+        >
+          <div className="flex items-center gap-3 mb-2">
+            <span className="h-[1.5px] w-6 bg-gradient-to-r from-transparent to-[#dfb15b]" />
+            <span className="text-xs uppercase font-sans-luxury tracking-[0.25em] text-[#dfb15b]">
+              R.S.V.P
+            </span>
+            <span className="h-[1.5px] w-6 bg-gradient-to-l from-transparent to-[#dfb15b]" />
+          </div>
+          <h2 className="text-4xl md:text-6xl font-calligraphy text-[#dfb15b] drop-shadow-[0_2px_12px_rgba(223,177,91,0.4)] pt-4">
+            Join Us In Celebration
+          </h2>
+          <OrnateDivider className="opacity-80 !my-4" />
+          <p className="text-base md:text-lg text-[#faf6f0]/75 italic font-quote mt-2 max-w-xl leading-relaxed">
+            “We would be honored to celebrate this beautiful journey with your presence. Confirm your attendance and shower the couple with your blessings.”
+          </p>
+        </motion.div>
+
+        <div className="w-full flex flex-col lg:flex-row items-start gap-12 lg:gap-14">
         {/* Form Column */}
-        <div className="w-full lg:w-[55%] flex flex-col justify-center">
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1.2 }}
-            style={{ willChange: 'transform, opacity' }}
-            className="flex flex-col mb-10 text-left"
-          >
-            <div className="flex items-center gap-3 mb-2">
-              <span className="h-[1.5px] w-6 bg-gradient-to-r from-transparent to-[#dfb15b]" />
-              <span className="text-xs uppercase font-sans-luxury tracking-[0.25em] text-[#dfb15b]">
-                R.S.V.P
-              </span>
-            </div>
-            <h2 className="text-4xl md:text-6xl font-calligraphy text-[#dfb15b] drop-shadow-[0_2px_12px_rgba(223,177,91,0.4)] pt-4">
-              Join Us In Celebration
-            </h2>
-            <OrnateDivider className="opacity-80 !my-4 text-left justify-start" />
-            <p className="text-base md:text-lg text-[#faf6f0]/75 italic font-quote mt-4 max-w-md leading-relaxed">
-              “We would be honored to celebrate this beautiful journey with your presence. Confirm your attendance and shower the couple with your blessings.”
-            </p>
-          </motion.div>
+        <div className="w-full max-w-lg mx-auto lg:max-w-none lg:mx-0 lg:w-[54%] flex flex-col">
 
           {/* Form Card */}
           <motion.div
@@ -226,16 +226,15 @@ export default function RSVPSection() {
                   </p>
                 </motion.div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-6">
+                <form onSubmit={handleSubmit} className="space-y-5">
                   {/* Guest Full Name */}
                   <div className="space-y-1.5 relative text-left">
                     <label htmlFor="rsvp-guest-name" className="text-[10px] md:text-xs font-sans-luxury uppercase tracking-[0.2em] text-[#dfb15b]/80 font-semibold block">
-                      Guest Full Name
+                      Your Name
                     </label>
                     <div className="relative">
                       <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[#dfb15b]/50">
-                        {/* User Icon */}
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-user"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                       </span>
                       <input
                         id="rsvp-guest-name"
@@ -252,153 +251,103 @@ export default function RSVPSection() {
                     </div>
                   </div>
 
-                  {/* Phone Number (Optional) */}
-                  <div className="space-y-1.5 relative text-left">
-                    <label htmlFor="rsvp-phone" className="text-[10px] md:text-xs font-sans-luxury uppercase tracking-[0.2em] text-[#dfb15b]/80 font-semibold block">
-                      Phone Number <span className="opacity-50 font-normal normal-case tracking-normal">(Optional)</span>
+                  {/* Attending Status */}
+                  <div className="space-y-1.5 text-left">
+                    <label className="text-[10px] md:text-xs font-sans-luxury uppercase tracking-[0.2em] text-[#dfb15b]/80 font-semibold block">
+                      Attending?
                     </label>
-                    <div className="relative">
-                      <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[#dfb15b]/50">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                      </span>
-                      <input
-                        id="rsvp-phone"
-                        type="tel"
-                        placeholder="e.g. +91 98765 43210"
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        onFocus={() => setFocusedField("phone")}
-                        onBlur={() => setFocusedField(null)}
-                        maxLength={30}
-                        className={`w-full bg-white/5 border pl-11 pr-4 py-3 text-base sm:text-sm rounded-xl focus:outline-none placeholder-stone-500 text-white font-sans-luxury tracking-wide select-text transition-all duration-300
-                          ${focusedField === "phone" ? "border-[#dfb15b] ring-1 ring-[#dfb15b]/30 bg-white/10" : "border-white/10 hover:border-white/20"}`}
-                      />
+                    <div className="grid grid-cols-2 gap-2.5">
+                      <button
+                        type="button"
+                        onClick={() => setAttending("yes")}
+                        className={`py-3 px-2 text-[11px] sm:text-xs tracking-wider leading-tight rounded-xl font-sans-luxury uppercase font-semibold cursor-pointer border transition-all duration-300
+                          ${attending === "yes" ? "bg-[#dfb15b]/20 border-[#dfb15b] text-[#dfb15b] shadow-[0_0_15px_rgba(223,177,91,0.15)]" : "bg-white/5 border-white/10 text-stone-400 hover:border-[#dfb15b]/30 hover:bg-[#dfb15b]/5"}`}
+                      >
+                        Yes, Joyfully
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setAttending("no")}
+                        className={`py-3 px-2 text-[11px] sm:text-xs tracking-wider leading-tight rounded-xl font-sans-luxury uppercase font-semibold cursor-pointer border transition-all duration-300
+                          ${attending === "no" ? "bg-[#ef4444]/15 border-[#ef4444]/60 text-red-400 shadow-[0_0_15px_rgba(239,68,68,0.15)]" : "bg-white/5 border-white/10 text-stone-400 hover:border-[#dfb15b]/30 hover:bg-[#dfb15b]/5"}`}
+                      >
+                        Sadly, No
+                      </button>
                     </div>
                   </div>
 
-                  {/* Attendees Grid */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-left">
-                    {/* Number of Attendees */}
-                    <div className="space-y-1.5">
-                      <label htmlFor="rsvp-attendees" className="text-[10px] md:text-xs font-sans-luxury uppercase tracking-[0.2em] text-[#dfb15b]/80 font-semibold block">
-                        Number of Attendees
-                      </label>
-                      <div className="relative">
-                        <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[#dfb15b]/50">
-                          {/* Users Icon */}
-                          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-users"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                        </span>
-                        <select
-                          id="rsvp-attendees"
-                          value={attendees}
-                          disabled={attending === "no"}
-                          onChange={(e) => setAttendees(Number(e.target.value))}
-                          onFocus={() => setFocusedField("count")}
-                          onBlur={() => setFocusedField(null)}
-                          className={`w-full bg-white/5 border pl-11 pr-4 py-3 text-base sm:text-sm rounded-xl focus:outline-none text-white font-sans-luxury appearance-none transition-all duration-300
-                            ${attending === "no" ? "opacity-40 cursor-not-allowed" : "cursor-pointer"}
-                            ${focusedField === "count" ? "border-[#dfb15b] ring-1 ring-[#dfb15b]/30 bg-white/10" : "border-white/10 hover:border-white/20"}`}
-                        >
-                          {[1, 2, 3, 4, 5, 6].map((num) => (
-                            <option key={num} value={num} className="bg-[#01140d] font-sans-luxury">
-                              {num} {num === 1 ? "Guest" : "Guests"}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-                    </div>
-
-                    {/* Attending Status */}
-                    <div className="space-y-1.5">
-                      <label className="text-[10px] md:text-xs font-sans-luxury uppercase tracking-[0.2em] text-[#dfb15b]/80 font-semibold block">
-                        Are you attending?
-                      </label>
-                      <div className="grid grid-cols-2 gap-2">
-                        <button
-                          type="button"
-                          onClick={() => setAttending("yes")}
-                          className={`py-3 px-2 text-[11px] sm:text-xs tracking-wider leading-tight rounded-xl font-sans-luxury uppercase font-semibold cursor-pointer border transition-all duration-300
-                            ${attending === "yes" ? "bg-[#dfb15b]/20 border-[#dfb15b] text-[#dfb15b] shadow-[0_0_15px_rgba(223,177,91,0.15)]" : "bg-white/5 border-white/10 text-stone-400 hover:border-[#dfb15b]/30 hover:bg-[#dfb15b]/5"}`}
-                        >
-                          YES, JOYFULLY
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setAttending("no")}
-                          className={`py-3 px-2 text-[11px] sm:text-xs tracking-wider leading-tight rounded-xl font-sans-luxury uppercase font-semibold cursor-pointer border transition-all duration-300
-                            ${attending === "no" ? "bg-[#ef4444]/15 border-[#ef4444]/60 text-red-400 shadow-[0_0_15px_rgba(239,68,68,0.15)]" : "bg-white/5 border-white/10 text-stone-400 hover:border-[#dfb15b]/30 hover:bg-[#dfb15b]/5"}`}
-                        >
-                          SADLY, NO
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Events Selection */}
+                  {/* Guests + Event (only when attending) */}
                   {attending === "yes" && (
-                    <div className="space-y-1.5 text-left">
-                      <label className="text-[10px] md:text-xs font-sans-luxury uppercase tracking-[0.2em] text-[#dfb15b]/80 font-semibold block">
-                        Which events will you join?
-                      </label>
-                      <div className="grid grid-cols-3 gap-2">
-                        {[
-                          { value: "muhurtham", label: "Muhurtham" },
-                          { value: "reception", label: "Reception" },
-                          { value: "both", label: "Both" }
-                        ].map((opt) => (
-                          <button
-                            key={opt.value}
-                            type="button"
-                            onClick={() => setEvents(opt.value)}
-                            className={`py-2 px-1.5 min-h-[42px] flex items-center justify-center text-center text-[10px] sm:text-xs tracking-wide sm:tracking-wider leading-tight rounded-lg font-sans-luxury uppercase font-medium cursor-pointer border transition-all duration-300
-                              ${events === opt.value ? "bg-[#dfb15b]/15 border-[#dfb15b] text-[#dfb15b] shadow-[0_0_10px_rgba(223,177,91,0.1)]" : "bg-white/5 border-white/10 text-[#faf6f0]/50 hover:border-[#dfb15b]/30"}`}
+                    <div className="grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-4 text-left">
+                      <div className="space-y-1.5">
+                        <label htmlFor="rsvp-attendees" className="text-[10px] md:text-xs font-sans-luxury uppercase tracking-[0.2em] text-[#dfb15b]/80 font-semibold block">
+                          Guests
+                        </label>
+                        <div className="relative">
+                          <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#dfb15b]/50">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                          </span>
+                          <select
+                            id="rsvp-attendees"
+                            value={attendees}
+                            onChange={(e) => setAttendees(Number(e.target.value))}
+                            onFocus={() => setFocusedField("count")}
+                            onBlur={() => setFocusedField(null)}
+                            className={`w-full bg-white/5 border pl-10 pr-3 py-2.5 text-base sm:text-sm rounded-xl focus:outline-none text-white font-sans-luxury cursor-pointer appearance-none transition-all duration-300
+                              ${focusedField === "count" ? "border-[#dfb15b] ring-1 ring-[#dfb15b]/30 bg-white/10" : "border-white/10 hover:border-white/20"}`}
                           >
-                            {opt.label}
-                          </button>
-                        ))}
+                            {[1, 2, 3, 4, 5, 6].map((num) => (
+                              <option key={num} value={num} className="bg-[#01140d] font-sans-luxury">
+                                {num} {num === 1 ? "Guest" : "Guests"}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <label className="text-[10px] md:text-xs font-sans-luxury uppercase tracking-[0.2em] text-[#dfb15b]/80 font-semibold block">
+                          Event
+                        </label>
+                        <div className="grid grid-cols-3 gap-1.5">
+                          {[
+                            { value: "both", label: "Both" },
+                            { value: "muhurtham", label: "Muhurtham" },
+                            { value: "reception", label: "Reception" }
+                          ].map((opt) => (
+                            <button
+                              key={opt.value}
+                              type="button"
+                              onClick={() => setEvents(opt.value)}
+                              className={`py-2 px-1 min-h-[42px] flex items-center justify-center text-center text-[10px] sm:text-[11px] tracking-wide leading-tight rounded-xl font-sans-luxury uppercase font-medium cursor-pointer border transition-all duration-300
+                                ${events === opt.value ? "bg-[#dfb15b]/15 border-[#dfb15b] text-[#dfb15b] shadow-[0_0_10px_rgba(223,177,91,0.1)]" : "bg-white/5 border-white/10 text-[#faf6f0]/50 hover:border-[#dfb15b]/30"}`}
+                            >
+                              {opt.label}
+                            </button>
+                          ))}
+                        </div>
                       </div>
                     </div>
                   )}
 
-                  {/* Side Selection */}
-                  <div className="space-y-1.5 text-left">
-                    <label className="text-[10px] md:text-xs font-sans-luxury uppercase tracking-[0.2em] text-[#dfb15b]/80 font-semibold block">
-                      Whose side do you represent?
-                    </label>
-                    <div className="grid grid-cols-3 gap-2">
-                      {["bride", "groom", "general"].map((opt) => (
-                        <button
-                          key={opt}
-                          type="button"
-                          onClick={() => setSide(opt)}
-                          className={`py-2 px-1.5 min-h-[42px] flex items-center justify-center text-center text-[10px] sm:text-xs tracking-wide sm:tracking-wider leading-tight rounded-lg font-sans-luxury uppercase font-medium cursor-pointer border transition-all duration-300
-                            ${side === opt ? "bg-[#dfb15b]/15 border-[#dfb15b] text-[#dfb15b] shadow-[0_0_10px_rgba(223,177,91,0.1)]" : "bg-white/5 border-white/10 text-[#faf6f0]/50 hover:border-[#dfb15b]/30"}`}
-                        >
-                          {opt === "general" ? "Mutual Friend" : `${opt}'s family`}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Message of Blessing */}
+                  {/* Message of Blessing (Optional) */}
                   <div className="space-y-1.5 relative text-left">
                     <label htmlFor="rsvp-message" className="text-[10px] md:text-xs font-sans-luxury uppercase tracking-[0.2em] text-[#dfb15b]/80 font-semibold block">
-                      Message of Blessing
+                      Wishes <span className="opacity-50 font-normal normal-case tracking-normal">(Optional)</span>
                     </label>
                     <div className="relative">
-                      <span className="absolute left-4 top-4 text-[#dfb15b]/50">
-                        {/* Heart Icon / Speech bubble */}
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-message-square"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                      <span className="absolute left-4 top-3.5 text-[#dfb15b]/50">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                       </span>
                       <textarea
                         id="rsvp-message"
-                        rows={3}
-                        placeholder="Write your loving blessings and wishes to Swagatika & Albert..."
+                        rows={2}
+                        placeholder="Write your blessings for Swagatika & Albert..."
                         value={wishes}
                         onChange={(e) => setWishes(e.target.value)}
                         onFocus={() => setFocusedField("message")}
                         onBlur={() => setFocusedField(null)}
-                        className={`w-full bg-white/5 border pl-11 pr-4 py-3 text-base sm:text-sm rounded-xl focus:outline-none placeholder-stone-500 text-white font-sans-luxury tracking-wide select-text transition-all duration-300 resize-none
+                        className={`w-full bg-white/5 border pl-11 pr-4 py-2.5 text-base sm:text-sm rounded-xl focus:outline-none placeholder-stone-500 text-white font-sans-luxury tracking-wide select-text transition-all duration-300 resize-none
                           ${focusedField === "message" ? "border-[#dfb15b] ring-1 ring-[#dfb15b]/30 bg-white/10" : "border-white/10 hover:border-white/20"}`}
                       />
                     </div>
@@ -442,9 +391,9 @@ export default function RSVPSection() {
           </motion.div>
         </div>
 
-        {/* Blessings Wall Column */}
-        <div className="w-full lg:w-[45%] flex flex-col justify-between text-left">
-          <div className="mb-6">
+        {/* Blessings Wall Column (desktop only) */}
+        <div className="hidden lg:flex w-full lg:w-[46%] flex-col text-left">
+          <div className="mb-5">
             <div className="flex items-center gap-1.5 mb-1">
               {/* Handshake/Heart Icon */}
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-[#dfb15b]"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
@@ -502,6 +451,7 @@ export default function RSVPSection() {
               <circle cx="70" cy="5" r="1.5" />
             </svg>
           </div>
+        </div>
         </div>
       </div>
     </section>
